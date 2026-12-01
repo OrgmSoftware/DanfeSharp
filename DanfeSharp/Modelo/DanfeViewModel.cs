@@ -171,6 +171,12 @@ namespace DanfeSharp.Modelo
         /// </summary>
         public List<String> NotasFiscaisReferenciadas { get; set; }
 
+        /// <summary>
+        /// Controla a exibição do texto "Valor Aproximado dos Tributos" (Lei da Transparência / NT 2013.003).
+        /// Padrão: false (só exibe quando true e ValorAproximadoTributos &gt; 0).
+        /// </summary>
+        public Boolean ExibirTextoLeiTransparencia { get; set; } = false;
+
         #region Local Retirada e Entrega
 
         public LocalEntregaRetiradaViewModel LocalRetirada { get; set; }
@@ -377,7 +383,7 @@ namespace DanfeSharp.Modelo
 
             #region NT 2013.003 Lei da Transparência
 
-            if (CalculoImposto.ValorAproximadoTributos.HasValue && (String.IsNullOrEmpty(InformacoesComplementares) ||
+            if (ExibirTextoLeiTransparencia && CalculoImposto.ValorAproximadoTributos.HasValue && CalculoImposto.ValorAproximadoTributos.Value > 0 && (String.IsNullOrEmpty(InformacoesComplementares) ||
                !Regex.IsMatch(InformacoesComplementares, @"((valor|vlr?\.?)\s+(aprox\.?|aproximado)\s+(dos\s+)?(trib\.?|tributos))|((trib\.?|tributos)\s+(aprox\.?|aproximado))", RegexOptions.IgnoreCase)))
             {
                 if (sb.Length > 0) sb.Append("\r\n");
